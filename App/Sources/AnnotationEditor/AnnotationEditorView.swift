@@ -45,8 +45,10 @@ struct AnnotationEditorView: View {
     /// Preserved font size for the Text tool. Swapped in/out of `lineWidth`
     /// as the user toggles tools — same pattern as savedBlockSize etc.
     @AppStorage("annotationTextFontSize") private var savedTextFontSize: Double = 48
+    @AppStorage("annotationTextStyle") private var textStyleRaw: String = TextStyle.standard.rawValue
 
     @State private var lineWidth: CGFloat = 3
+    @State private var textStyle: TextStyle = .standard
     /// True while an inline text editor is active. Lets the toolbar show
     /// the font-size slider even when the tool is `.select` (happens when
     /// re-editing via double-click).
@@ -198,6 +200,7 @@ struct AnnotationEditorView: View {
                     lineWidth: $lineWidth,
                     filled: $filled,
                     showBeautifyPanel: $showBeautifyPanel,
+                    textStyle: $textStyle,
                     isEditingText: isEditingText,
                     canUndo: document.canUndo,
                     canRedo: document.canRedo,
@@ -230,6 +233,7 @@ struct AnnotationEditorView: View {
                                 currentTool: currentTool,
                                 currentStyle: currentStyle,
                                 textFontSize: effectiveTextFontSize,
+                                textStyle: textStyle,
                                 zoomScale: zoomScale,
                                 refreshTrigger: refreshTrigger,
                                 textRegions: textRegions,
@@ -280,6 +284,8 @@ struct AnnotationEditorView: View {
                     .background(Color(white: 0.12))
                     .onAppear {
                         fitToWindow(availableSize: geo.size)
+                        // Restore persisted text style.
+                        textStyle = TextStyle(rawValue: textStyleRaw) ?? .standard
                         // Sync the session-local slider to the persisted width
                         // for whichever tool was last used (issue #75).
                         lineWidth = savedWidth(for: currentTool)
@@ -300,6 +306,9 @@ struct AnnotationEditorView: View {
                         // Save outgoing tool's value then restore incoming.
                         persistWidth(lineWidth, for: oldTool)
                         lineWidth = savedWidth(for: newTool)
+                    }
+                    .onChange(of: textStyle) { _, newStyle in
+                        textStyleRaw = newStyle.rawValue
                     }
                     .onChange(of: currentColor) { _, _ in updateSelectedStyle() }
                     .onChange(of: lineWidth) { _, newValue in

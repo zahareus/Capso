@@ -83,6 +83,10 @@ final class MenuBarController: NSObject {
         captureWindow.setShortcut(for: .captureWindow)
         menu.addItem(captureWindow)
 
+        let captureAreaToClipboard = menuItem(String(localized: "Capture Area to Clipboard"), action: #selector(self.captureAreaToClipboard))
+        captureAreaToClipboard.setShortcut(for: .captureAreaToClipboard)
+        menu.addItem(captureAreaToClipboard)
+
         menu.addItem(.separator())
 
         let captureText = menuItem(String(localized: "Capture Text (OCR)"), action: #selector(captureText))
@@ -137,6 +141,10 @@ final class MenuBarController: NSObject {
         captureCoordinator.captureWindow()
     }
 
+    @objc private func captureAreaToClipboard() {
+        captureCoordinator.captureAreaToClipboard()
+    }
+
     @objc private func captureText() {
         ocrCoordinator.startInstantOCR()
     }
@@ -181,6 +189,7 @@ extension MenuBarController: NSMenuDelegate {
             case #selector(captureArea): item.setShortcut(for: .captureArea)
             case #selector(captureFullscreen): item.setShortcut(for: .captureFullscreen)
             case #selector(captureWindow): item.setShortcut(for: .captureWindow)
+            case #selector(captureAreaToClipboard): item.setShortcut(for: .captureAreaToClipboard)
             case #selector(captureText): item.setShortcut(for: .captureText)
             case #selector(captureAndTranslate): item.setShortcut(for: .captureAndTranslate)
             case #selector(recordScreen): item.setShortcut(for: .recordScreen)

@@ -21,6 +21,7 @@ final class AnnotationCanvasNSView: NSView {
     var currentTextFontSize: CGFloat = 48 {
         didSet { textEditor?.fontSize = currentTextFontSize }
     }
+    var currentTextStyle: TextStyle = .standard
     var onDocumentChanged: (() -> Void)?
     var onObjectCreated: (() -> Void)?
     /// Fired when an inline text edit begins. Passes the effective fontSize
@@ -623,11 +624,12 @@ final class AnnotationCanvasNSView: NSView {
             if finalText.isEmpty {
                 // Edited to empty → delete the original.
                 doc.removeObject(id: existing.id)
-            } else if finalText != existing.text || editor.fontSize != existing.fontSize {
-                // Mutated text or fontSize — push one undo step, then update.
+            } else if finalText != existing.text || editor.fontSize != existing.fontSize || existing.textStyle != currentTextStyle {
+                // Mutated text, fontSize, or style — push one undo step, then update.
                 doc.beginDrag()
                 existing.text = finalText
                 existing.fontSize = editor.fontSize
+                existing.textStyle = currentTextStyle
             }
         } else if !finalText.isEmpty {
             // Fresh edit with content → create a new TextObject using the
@@ -636,7 +638,8 @@ final class AnnotationCanvasNSView: NSView {
                 text: finalText,
                 origin: origin,
                 fontSize: editor.fontSize,
-                style: currentStyle
+                style: currentStyle,
+                textStyle: currentTextStyle
             )
             doc.addObject(newObj)
         }

@@ -8,6 +8,7 @@ struct AnnotationToolbar: View {
     @Binding var lineWidth: CGFloat
     @Binding var filled: Bool
     @Binding var showBeautifyPanel: Bool
+    @Binding var textStyle: TextStyle
     /// True when an inline text edit is active (either via the text tool or
     /// by double-clicking an existing TextObject in select mode). When set,
     /// the size slider behaves as a Font Size control regardless of the
@@ -113,6 +114,8 @@ struct AnnotationToolbar: View {
     private var strokeGroup: some View {
         HStack(spacing: 8) {
             if isFontSizeMode {
+                // Text style picker
+                textStylePicker
                 // Text tool or mid-edit: slider becomes a font-size control.
                 Slider(value: $lineWidth, in: 12...120, step: 1)
                     .frame(width: 80)
@@ -190,6 +193,28 @@ struct AnnotationToolbar: View {
         }
         .buttonStyle(.bordered)
         .controlSize(.small)
+    }
+
+    private var textStylePicker: some View {
+        Menu {
+            ForEach(TextStyle.allCases, id: \.self) { style in
+                Button(action: { textStyle = style }) {
+                    HStack {
+                        Text(style.label)
+                        if textStyle == style {
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
+            }
+        } label: {
+            Text(verbatim: textStyle.label)
+                .font(.system(size: 11))
+                .frame(minWidth: 60)
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Text Style")
     }
 
     private var actionGroup: some View {

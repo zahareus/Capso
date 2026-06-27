@@ -11,6 +11,7 @@ struct AnnotationCanvasView: NSViewRepresentable {
     /// Font size for the text tool / active inline edit. Bound to the
     /// font-size slider in SwiftUI.
     let textFontSize: CGFloat
+    let textStyle: TextStyle
     let zoomScale: CGFloat
     let refreshTrigger: Int
     var textRegions: [CGRect] = []
@@ -40,6 +41,7 @@ struct AnnotationCanvasView: NSViewRepresentable {
         view.currentTool = currentTool
         view.currentStyle = currentStyle
         view.currentTextFontSize = textFontSize
+        view.currentTextStyle = textStyle
         view.zoomScale = zoomScale
         view.textRegions = textRegions
         view.onObjectCreated = {
@@ -57,6 +59,7 @@ struct AnnotationCanvasView: NSViewRepresentable {
         nsView.currentTool = currentTool
         nsView.currentStyle = currentStyle
         nsView.currentTextFontSize = textFontSize
+        nsView.currentTextStyle = textStyle
         nsView.zoomScale = zoomScale
         nsView.textRegions = textRegions
         nsView.onObjectCreated = {
