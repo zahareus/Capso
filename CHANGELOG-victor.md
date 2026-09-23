@@ -4,7 +4,7 @@
 
 - **Форк (наш):** https://github.com/zahareus/Capso
 - **Upstream (оригінал):** https://github.com/lzhgus/Capso
-- **Локальний клон:** `~/Claude Code/Capso`
+- **Локальний клон:** `~/Claude Code/products/Capso`
 - **Гілка кастомних змін:** `victor/custom-build`
 
 ## Як зібрати (без Xcode локально)
